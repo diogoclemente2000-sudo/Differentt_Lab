@@ -224,10 +224,13 @@
     @media (prefers-reduced-motion: reduce) { .marquee-section::before { transform: none !important; opacity: 1 !important; animation: none !important; } }
 
     /* PORTFOLIO — cards estilo home (capa em vídeo, 9:16) */
+    /* 4 colunas no PC: 1.a linha com um card normal + o destaque (3 colunas), 2.a com os outros quatro */
     .pf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 320px)); gap: 20px; justify-content: center; margin-top: 40px; }
     @media (max-width: 1199px) { .pf-grid { grid-template-columns: repeat(2, minmax(0, 320px)); } }
     .reel-card { position: relative; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; cursor: pointer; border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.3); background: #0a0a0a; isolation: isolate; display: block; text-decoration: none; }
     .reel-card-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94); }
+    /* destaque: 3 colunas, com a mesma altura dos cards 9:16 (da 16:9) */
+    @media (min-width: 1200px) { .reel-card-destaque { grid-column: span 3; aspect-ratio: auto; } }
     /* só em ratos: em touch o :hover fica "colado" e o card mexe-se durante o swipe */
     @media (hover: hover) { .reel-card:hover .reel-card-vid { transform: scale(1.06); } }
     .reel-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.15) 45%, transparent 70%); pointer-events: none; }
@@ -1462,6 +1465,40 @@
   <h2 class="section-title">Projetos</h2>
   <p class="section-sub-nova">Uma seleção de websites e aplicações desenvolvidos à medida das necessidades de cada empresa, do frontend ao backend.</p>
   <div class="pf-grid">
+    <a class="reel-card" href="./projeto?p=famaex">
+      <video class="reel-card-vid" muted loop autoplay playsinline webkit-playsinline preload="metadata"
+             poster="https://res.cloudinary.com/dgun4lhkm/image/upload/q_auto,f_auto/Website_videos/famaex-site-mobile-v2-poster.jpg"
+             src="https://res.cloudinary.com/dgun4lhkm/video/upload/Website_videos/famaex-site-mobile-v2.mp4"
+             aria-label="Website da Famaex — vista mobile"></video>
+      <div class="reel-card-overlay"></div>
+      <div class="reel-card-play"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></div>
+      <div class="reel-card-info"><span class="reel-card-cat">Website</span><span class="reel-card-name">Famaex</span></div>
+    </a>
+    <!-- destaque: 2.o da lista, com um projeto a frente. Vertical no telemovel, 16:9 no PC -->
+    <a class="reel-card reel-card-destaque" href="./projeto?p=dashboard-moment-laser">
+      <video class="reel-card-vid" id="pfDestaque" muted loop autoplay playsinline webkit-playsinline preload="metadata"
+             poster="https://res.cloudinary.com/dgun4lhkm/image/upload/q_auto,f_auto/Website_videos/dashboard-moment-promo-mobile-poster.jpg"
+             src="https://res.cloudinary.com/dgun4lhkm/video/upload/Website_videos/dashboard-moment-promo-mobile.mp4"
+             data-poster-pc="https://res.cloudinary.com/dgun4lhkm/image/upload/q_auto,f_auto/Website_videos/dashboard-moment-card-poster.jpg"
+             data-src-pc="https://res.cloudinary.com/dgun4lhkm/video/upload/Website_videos/dashboard-moment-card.mp4"
+             aria-label="Dashboard de gestão da Moment Laser — Differentt Lab"></video>
+      <script>
+      (function(){
+        var v = document.getElementById('pfDestaque'), mq = window.matchMedia('(min-width: 1200px)');
+        v.dataset.src = v.getAttribute('src'); v.dataset.poster = v.getAttribute('poster');   // versao vertical (tambem usada no visualizador)
+        function trocar(){
+          v.setAttribute('poster', mq.matches ? v.dataset.posterPc : v.dataset.poster);
+          var src = mq.matches ? v.dataset.srcPc : v.dataset.src;
+          if(v.getAttribute('src') !== src) v.setAttribute('src', src);
+        }
+        trocar();
+        if(mq.addEventListener) mq.addEventListener('change', trocar);
+      })();
+      </script>
+      <div class="reel-card-overlay"></div>
+      <div class="reel-card-play"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></div>
+      <div class="reel-card-info"><span class="reel-card-cat">Software de Gestão</span><span class="reel-card-name">Dashboard Moment Laser</span></div>
+    </a>
     <a class="reel-card" href="./portfolio?filter=web">
       <video class="reel-card-vid" muted loop autoplay playsinline webkit-playsinline preload="metadata"
              poster="https://res.cloudinary.com/dgun4lhkm/image/upload/q_auto,f_auto/Website_videos/esthetic-site-mobile-poster.jpg"
@@ -3803,7 +3840,7 @@
     var frame = document.createElement('div'); frame.className = 'reels-slide-frame';
 
     var v = document.createElement('video');
-    v.className='reels-slide-media'; v.src=cv.getAttribute('src'); v.poster=cv.getAttribute('poster');
+    v.className='reels-slide-media'; v.src=cv.dataset.src || cv.getAttribute('src'); v.poster=cv.dataset.poster || cv.getAttribute('poster');
     v.loop=true; v.muted=true; v.playsInline=true; v.preload='none';
     v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
     frame.appendChild(v);
