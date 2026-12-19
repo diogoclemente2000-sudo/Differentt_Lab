@@ -30,9 +30,9 @@
   <link rel="icon" type="image/png" sizes="48x48" href="./favicon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Estúdio de Design Gráfico, Branding e Desenvolvimento Web em Lisboa | Differentt Lab</title>
+  <title>Agência de Websites e Branding em Lisboa | Differentt Lab</title>
   <meta name="google-site-verification" content="ItQI1NXx3xn2lA737Kmt5ROD8S7kZDhjEYiMoL790gc" />
-  <meta name="description" content="Agência de design gráfico, branding e desenvolvimento web em Lisboa. Identidades visuais, redes sociais e estratégia digital para marcas que querem crescer. Differentt Lab, Odivelas.">
+  <meta name="description" content="Agência digital em Odivelas, Lisboa: websites, branding, software e gestão de redes sociais para PMEs. Trabalho remoto, resposta em 24 horas úteis.">
   <link rel="canonical" href="https://differenttlab.com/">
   <link rel="alternate" type="application/rss+xml" title="Blog da Differentt Lab" href="https://differenttlab.com/feed.xml">
 
@@ -55,7 +55,7 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "ProfessionalService", "@id": "https://differenttlab.com/#organization",
     "name": "Differentt Lab",
     "url": "https://differenttlab.com",
     "logo": "https://differenttlab.com/favicon-512.png",
@@ -158,7 +158,7 @@
       .nav-icons { display: none !important; }
       .nav-hamburger { display: flex !important; }
       .hero-content { text-align: left; padding: 0 32px 80px 4px; }
-      .hero-content h1 { text-align: left !important; max-width: none !important; font-size: clamp(22px, 7.2vw, 30px) !important; }
+      .hero-content p:where(.home-hero-title) { text-align: left !important; max-width: none !important; font-size: clamp(22px, 7.2vw, 30px) !important; }
       .hero-lead { font-size: 16px !important; max-width: 22em !important; line-height: 1.06 !important; }
       .hero-content div { justify-content: flex-start !important; flex-direction: column !important; align-items: flex-start !important; }
       /* sem override de tamanho: os botoes usam o spec canonico em todos os ecras */
@@ -638,7 +638,7 @@
     .footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
     /* FOOTER NOVO — grelha estilo referencia (desktop compacto; tablet/mobile maior) */
     /* Satoshi nos titulos; principais em Black 900 com gradiente branco->cinza */
-    .section-title, .cta-title, .logos-label, .home-hero-title, .st-nome, .ft-col h3 { font-family: 'Satoshi', 'Nunito Sans', sans-serif; }
+    .section-title, .cta-title, .logos-label, .home-hero-title, .st-nome, .ft-col .ft-col-title { font-family: 'Satoshi', 'Nunito Sans', sans-serif; }
 
     .ft-grid { display: grid; grid-template-columns: 1.35fr 0.9fr 0.9fr; gap: 56px; max-width: var(--larg-max); margin: 0 auto; padding: 12px 0 44px; }
     .ft-desc { font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.84); max-width: 420px; margin: 20px 0 4px; }
@@ -649,7 +649,7 @@
     .ft-c-main, .ft-c-main a, .ft-c-sub { font-size: 15.5px; color: #fff; line-height: 1.5; text-decoration: none; }
     .ft-c-main a:hover { color: #c585b8; }
     .ft-c-sub { margin-top: 2px; }
-    .ft-col h3 { font-family: 'Satoshi', 'Nunito Sans', sans-serif; font-size: 16.5px; font-weight: 700; color: #9e7bb6; margin: 4px 0; }
+    .ft-col .ft-col-title { font-family: 'Satoshi', 'Nunito Sans', sans-serif; font-size: 16.5px; font-weight: 700; color: #9e7bb6; margin: 4px 0; }
     .ft-links { list-style: none; padding: 0; margin: 0; }
     .ft-links li { border-bottom: 1px solid rgba(255,255,255,0.18); }
     .ft-links a { display: block; padding: 11px 0; font-size: 14.5px; color: rgba(255,255,255,0.78); text-decoration: none; transition: color .2s; }
@@ -671,7 +671,7 @@
       .ft-ico svg { width: 22px; height: 22px; }
       .ft-c-main, .ft-c-main a { font-size: 17px; }
       .ft-c-sub { font-size: 17px; margin-top: 3px; }
-      .ft-col h3 { font-size: 19px; margin: 6px 0; }
+      .ft-col .ft-col-title { font-size: 19px; margin: 6px 0; }
       .ft-links a { padding: 14px 0; font-size: 16px; }
       .ft-social { gap: 10px; margin-top: 26px; }
       .ft-social a { width: 52px; height: 52px; border-radius: 13px; }
@@ -1053,6 +1053,25 @@
     .tm-card:hover::after, .tm-card.on::after { background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.12) 42%, rgba(255,255,255,0) 88%); }
   </style>
   <script src="/meta-pixel.js"></script>
+<style>
+  /* H1 da pagina (guia de SEO, dez/2026): linha pequena por cima do titulo grande.
+     O titulo grande passou a <p> com a mesma classe, por isso nao muda de aspeto. */
+  .h1-kicker { display: block; font-family: 'Satoshi', 'Nunito Sans', sans-serif; font-size: 11px; font-weight: 700; font-style: normal;
+    line-height: 1.45; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.62); -webkit-text-fill-color: currentColor;
+    background: none; margin: 0 0 16px; padding: 0; max-width: none; text-align: left; text-shadow: 0 1px 14px rgba(0,0,0,0.55); }
+  @media (max-width: 767px) { .h1-kicker { font-size: 10px; letter-spacing: 0.12em; margin-bottom: 12px; } }
+</style>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://differenttlab.com/#website",
+    "url": "https://differenttlab.com/",
+    "name": "Differentt Lab",
+    "inLanguage": "pt-PT",
+    "publisher": { "@id": "https://differenttlab.com/#organization" }
+  }
+  </script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -1111,7 +1130,8 @@
   </div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <h1 class="home-hero-title">Criamos marcas<br class="br-m"> fortes<br class="br-d"> com impacto<br class="br-m"> no digital.</h1>
+    <h1 class="h1-kicker">Differentt Lab: agência de websites, branding e redes sociais</h1>
+    <p class="home-hero-title">Criamos marcas<br class="br-m"> fortes<br class="br-d"> com impacto<br class="br-m"> no digital.</p>
     <p class="hero-lead">Uma agência 100% remota, flexível e dedicada a transformar a tua visão em resultados únicos. Cobrimos branding, websites, software e gestão de redes sociais para PMEs que querem crescer.</p>
     <div class="hero-btns" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end;margin-top:48px;">
       <a href="./contactos" class="gx-btn"><span class="gx-btn-inner">Contacte-nos</span><i class="st-anel" aria-hidden="true"></i></a>
@@ -2447,7 +2467,7 @@
   <div class="cta-card">
     <span class="cta-veu" aria-hidden="true"></span>
     <img class="cta-logo" loading="lazy" decoding="async" src="https://res.cloudinary.com/dgun4lhkm/image/upload/Website_photos/photos_home_page/full%20logo.svg" alt="Differentt Lab">
-    <h2 class="cta-title">Pronto para criar algo <span>extraordinário?</span></h2>
+    <p class="cta-title">Pronto para criar algo <span>extraordinário?</span></p>
     <p class="cta-sub">Conta-nos a ideia, respondemos em <b>24h úteis</b>.</p>
     <a href="./contactos" class="gx-btn gx-btn--purple"><span class="gx-btn-inner">Contacte-nos</span><i class="st-anel" aria-hidden="true"></i></a>
   </div>
@@ -2498,8 +2518,8 @@
         <a href="https://www.tiktok.com/@differentt_lab" target="_blank" title="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.88a8.28 8.28 0 0 0 4.83 1.54V7a4.86 4.86 0 0 1-1.06-.31z"/></svg></a>
       </div>
     </div>
-    <div class="ft-col">
-      <h3>Agência</h3>
+    <div class="ft-col" role="navigation" aria-label="Agência">
+      <p class="ft-col-title">Agência</p>
       <ul class="ft-links">
         <li><a href="./nos">Sobre Nós</a></li>
         <li><a href="./metodos">Metodologia</a></li>
@@ -2513,8 +2533,8 @@
         <a href="https://www.tiktok.com/@differentt_lab" target="_blank" title="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.88a8.28 8.28 0 0 0 4.83 1.54V7a4.86 4.86 0 0 1-1.06-.31z"/></svg></a>
       </div>
     </div>
-    <div class="ft-col">
-      <h3>Serviços</h3>
+    <div class="ft-col" role="navigation" aria-label="Serviços">
+      <p class="ft-col-title">Serviços</p>
       <ul class="ft-links">
         <li><a href="./criacao-websites">Criação de Websites</a></li>
         <li><a href="./gestao-redes-sociais">Gestão de Redes Sociais</a></li>
@@ -3063,7 +3083,7 @@
        (esticada: e um brilho difuso, aguenta), com fade nas quatro direcoes. */
     @media (max-width: 1199px) {
       #services-section::before {
-        width: 230%; height: 96%; aspect-ratio: auto; opacity: .62;
+        width: 230%; height: 96%; top: 42%; aspect-ratio: auto; opacity: .62;
         -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
         mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
         -webkit-mask-composite: source-in; mask-composite: intersect;

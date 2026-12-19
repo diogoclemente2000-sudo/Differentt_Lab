@@ -30,8 +30,8 @@
   <link rel="icon" type="image/png" sizes="48x48" href="./favicon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog | Design, Websites e Marketing Digital em Portugal | Differentt Lab</title>
-  <meta name="description" content="Artigos sobre web design, gestão de redes sociais, SEO e marketing digital para empresas em Portugal. Recursos gratuitos da Differentt Lab, agência de design em Lisboa.">
+  <title>Blog de Marketing Digital, Websites e SEO em Portugal</title>
+  <meta name="description" content="Artigos práticos sobre websites, redes sociais, SEO, Google e anúncios em IA para PMEs em Portugal, escritos pela equipa da Differentt Lab.">
   <meta name="keywords" content="blog design digital Portugal, web design Lisboa, marketing digital Portugal, SEO para empresas, redes sociais negócios, landing pages conversão">
   <link rel="canonical" href="https://differenttlab.com/blog">
   <link rel="alternate" type="application/rss+xml" title="Blog da Differentt Lab" href="https://differenttlab.com/feed.xml">
@@ -50,7 +50,7 @@
     "description": "Recursos sobre web design, redes sociais, SEO e marketing digital para empresas em Portugal.",
     "inLanguage": "pt-PT",
     "publisher": {
-      "@type": "Organization",
+      "@type": "Organization", "@id": "https://differenttlab.com/#organization",
       "name": "Differentt Lab",
       "url": "https://differenttlab.com",
       "logo": { "@type": "ImageObject", "url": "https://differenttlab.com/favicon-512.png" }
@@ -279,7 +279,7 @@
     .ft-c-main, .ft-c-main a, .ft-c-sub { font-size: 15.5px; color: #fff; line-height: 1.5; text-decoration: none; }
     .ft-c-main a:hover { color: #c585b8; }
     .ft-c-sub { margin-top: 2px; }
-    .ft-col h3 { font-family: 'Satoshi', 'Nunito Sans', sans-serif; font-size: 16.5px; font-weight: 700; color: #9e7bb6; margin: 4px 0; }
+    .ft-col .ft-col-title { font-family: 'Satoshi', 'Nunito Sans', sans-serif; font-size: 16.5px; font-weight: 700; color: #9e7bb6; margin: 4px 0; }
     .ft-links { list-style: none; padding: 0; margin: 0; }
     .ft-links li { border-bottom: 1px solid rgba(255,255,255,0.18); }
     .ft-links a { display: block; padding: 11px 0; font-size: 14.5px; color: rgba(255,255,255,0.78); text-decoration: none; transition: color .2s; }
@@ -301,7 +301,7 @@
       .ft-ico svg { width: 22px; height: 22px; }
       .ft-c-main, .ft-c-main a { font-size: 17px; }
       .ft-c-sub { font-size: 17px; margin-top: 3px; }
-      .ft-col h3 { font-size: 19px; margin: 6px 0; }
+      .ft-col .ft-col-title { font-size: 19px; margin: 6px 0; }
       .ft-links a { padding: 14px 0; font-size: 16px; }
       .ft-social { gap: 10px; margin-top: 26px; }
       .ft-social a { width: 52px; height: 52px; border-radius: 13px; }
@@ -510,6 +510,10 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
+<style>
+  /* a etiqueta do cabecalho passou de <span> a <h1> (guia de SEO, dez/2026): sem a margem de cima do h1 */
+  h1.blog-eyebrow { margin-top: 0; }
+</style>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M66X7THV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -567,8 +571,8 @@
 <header class="blog-header">
   <div class="container">
     <div class="blog-header-inner">
-      <span class="blog-eyebrow">Recursos & Insights</span>
-      <h1 class="blog-title">TUDO SOBRE<br><span>DIGITAL.</span></h1>
+      <h1 class="blog-eyebrow">Blog de marketing digital, websites e SEO</h1>
+      <p class="blog-title">TUDO SOBRE<br><span>DIGITAL.</span></p>
       <p class="blog-desc">Artigos sobre web design, redes sociais, SEO e marketing digital para marcas que querem crescer em Portugal.</p>
     </div>
   </div>
@@ -1202,8 +1206,8 @@
         <a href="https://www.tiktok.com/@differentt_lab" target="_blank" title="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.88a8.28 8.28 0 0 0 4.83 1.54V7a4.86 4.86 0 0 1-1.06-.31z"/></svg></a>
       </div>
     </div>
-    <div class="ft-col">
-      <h3>Agência</h3>
+    <div class="ft-col" role="navigation" aria-label="Agência">
+      <p class="ft-col-title">Agência</p>
       <ul class="ft-links">
         <li><a href="./nos">Sobre Nós</a></li>
         <li><a href="./metodos">Metodologia</a></li>
@@ -1217,8 +1221,8 @@
         <a href="https://www.tiktok.com/@differentt_lab" target="_blank" title="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.88a8.28 8.28 0 0 0 4.83 1.54V7a4.86 4.86 0 0 1-1.06-.31z"/></svg></a>
       </div>
     </div>
-    <div class="ft-col">
-      <h3>Serviços</h3>
+    <div class="ft-col" role="navigation" aria-label="Serviços">
+      <p class="ft-col-title">Serviços</p>
       <ul class="ft-links">
         <li><a href="./criacao-websites">Criação de Websites</a></li>
         <li><a href="./gestao-redes-sociais">Gestão de Redes Sociais</a></li>
